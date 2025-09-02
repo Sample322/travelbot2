@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подобрать маршрут</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-xodZBNTC5n17Xt2mzpGg9vM7DQ9K06t1lPaYH6u20xM="
+    crossorigin=""
+  />
+</head>
+<body>
+  <h2>Подбор маршрута</h2>
+  <p>Ответьте на несколько вопросов, чтобы мы подобрали оптимальный маршрут рядом с вами.</p>
+  <div id="geo-loading">Определяем ваше местоположение...</div>
+  <div id="geo-manual" style="display:none;">
+    <label>Широта:</label>
+    <input type="number" id="manual-lat" step="0.000001" placeholder="Например, 59.9311" />
+    <label>Долгота:</label>
+    <input type="number" id="manual-lon" step="0.000001" placeholder="30.3609" />
+    <p style="color: var(--hint); font-size: 14px;">Не удалось определить геолокацию автоматически, введите координаты вручную.</p>
+  </div>
+  <form id="route-form" style="display:none;">
+    <label for="time">Сколько времени у вас есть (в часах)?</label>
+    <input type="number" id="time" min="0.5" step="0.5" required />
+    <label for="hunger">Насколько вы голодны?</label>
+    <select id="hunger">
+      <option value="high">Сильно голоден</option>
+      <option value="medium">Умеренно</option>
+      <option value="low">Совсем не голоден</option>
+    </select>
+    <label for="budget">Какой у вас бюджет? (в условных единицах)</label>
+    <input type="number" id="budget" min="0" step="1" required />
+    <label for="transport">Какой способ передвижения вы предпочитаете?</label>
+    <select id="transport">
+      <option value="foot">Только пешком</option>
+      <option value="mixed">Пешком + общественный транспорт</option>
+      <option value="transit">Только общественный транспорт</option>
+    </select>
+    <button type="submit">Сгенерировать маршрут</button>
+  </form>
+  <div id="results" style="display:none;">
+    <div id="map" class="map"></div>
+    <h3>Точки маршрута</h3>
+    <div id="point-list"></div>
+    <button id="copy-route">Копировать описание маршрута</button>
+  </div>
+  <script src="assets/app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o4M/qC7BkpiMDqb8oQE9OC5ROZQUS/Scyy1J4xyC6tk=" crossorigin=""></script>
+  <script src="assets/route.js"></script>
+</body>
+</html>

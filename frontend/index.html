@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ‑гид</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <h1>ИИ‑гид</h1>
+  <p>Добро пожаловать! Заполните предпочтения, чтобы получать персональные маршруты и планы путешествий.</p>
+  <form id="profile-form">
+    <label>Тип отдыха (можно выбрать несколько):</label>
+    <div style="margin-bottom: 8px;">
+      <label><input type="checkbox" name="vacation" value="активный" /> Активный</label><br />
+      <label><input type="checkbox" name="vacation" value="прогулочный" /> Прогулочный</label><br />
+      <label><input type="checkbox" name="vacation" value="гастрономический" /> Гастрономический</label><br />
+      <label><input type="checkbox" name="vacation" value="концертный" /> Концертный</label><br />
+      <label>Свой вариант: <input type="text" id="vacation-custom" placeholder="Введите свой тип" /></label>
+    </div>
+    <label for="cuisines">Любимые кухни (через запятую):</label>
+    <input type="text" id="cuisines" />
+    <button type="submit">Сохранить</button>
+  </form>
+  <hr />
+  <button id="btn-route">Подобрать маршрут</button>
+  <button id="btn-trip">Планировать путешествие</button>
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const { userId, apiRequest, showAlert } = window.TGMiniApp;
+      // Загружаем профиль и выставляем значения чекбоксов и кухни
+      try {
+        const profile = await apiRequest('/profile?user_id=' + encodeURIComponent(userId));
+        (profile.vacation_types || []).forEach(val => {
+          const el = document.querySelector('input[name="vacation"][value="' + val.toLowerCase() + '"]');
+          if (el) el.checked = true;
+        });
+        document.getElementById('cuisines').value = (profile.cuisines || []).join(', ');
+      } catch (err) {
+        console.error(err);
+      }
+      document.getElementById('profile-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        // Собираем выбранные типы отдыха
+        const vac = Array.from(document.querySelectorAll('input[name="vacation"]:checked')).map(el => el.value);
+        const custom = document.getElementById('vacation-custom').value.trim();
+        if (custom) vac.push(custom);
+        const cuisines = document.getElementById('cuisines').value.split(',').map(s => s.trim()).filter(Boolean);
+        try {
+          await apiRequest('/profile', {
+            method: 'POST',
+            body: { user_id: userId, vacation_types: vac, cuisines: cuisines },
+          });
+          showAlert('Профиль сохранён');
+        } catch (err) {
+          showAlert('Ошибка сохранения профиля');
+        }
+      });
+      document.getElementById('btn-route').addEventListener('click', () => {
+        // текущий путь /static/index.html => переходим в /static/route.html
+        window.location.href = 'route.html';
+      });
+      document.getElementById('btn-trip').addEventListener('click', () => {
+        window.location.href = 'trip.html';
+      });
+    });
+  </script>
+</body>
+</html>

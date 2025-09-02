@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Планирование путешествия</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <h2>Планирование путешествия</h2>
+  <p>Укажите город, даты и предпочтения — и мы подготовим план путешествия.</p>
+  <form id="trip-form">
+    <label for="city">Город:</label>
+    <input type="text" id="city" required />
+    <label for="country">Страна:</label>
+    <input type="text" id="country" required />
+    <label for="start-date">Дата начала:</label>
+    <input type="date" id="start-date" required />
+    <label for="end-date">Дата окончания:</label>
+    <input type="date" id="end-date" required />
+    <label for="trip-budget">Бюджет (в условных единицах):</label>
+    <input type="number" id="trip-budget" min="0" step="1" required />
+    <label>Интересы (выберите один или несколько):</label>
+    <div style="margin-bottom: 8px;">
+      <label><input type="checkbox" name="interest" value="активный" /> Активный</label><br />
+      <label><input type="checkbox" name="interest" value="прогулочный" /> Прогулочный</label><br />
+      <label><input type="checkbox" name="interest" value="гастрономический" /> Гастрономический</label><br />
+      <label><input type="checkbox" name="interest" value="концертный" /> Концертный</label><br />
+      <label>Свой вариант: <input type="text" id="interest-custom" placeholder="Введите свой интерес" /></label>
+    </div>
+    <button type="submit">Сформировать план</button>
+  </form>
+  <div id="trip-results" style="display:none;">
+    <div id="days-container"></div>
+    <button id="copy-trip">Копировать план</button>
+  </div>
+  <script src="assets/app.js"></script>
+  <script src="assets/trip.js"></script>
+</body>
+</html>
